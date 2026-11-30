@@ -217,7 +217,7 @@ def main():
             'Python requests package is not installed. '
             'For installation instructions, visit https://pypi.org/project/requests.'))
     return avi_ansible_api(module, 'cloudconnectoruser',
-                           {'obj_password', 'azure_userpass', 'private_key', 'new_password_enc', 'password'})
+                           {'password', 'new_password_enc', 'obj_password', 'private_key', 'azure_userpass'})
 
 
 if __name__ == '__main__':

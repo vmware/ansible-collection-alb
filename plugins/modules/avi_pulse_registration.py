@@ -351,7 +351,7 @@ def main():
                 data["use_tls"] = use_tls
                 data["mode"] = "MYVMWARE"
                 data["app_signature_config"] = dict()
-                data[("app_signature_config")]["app_signature_sync_interval"] = 1440
+                data[("app_signature_config")]["app_signature_sync_interval"] = 60
                 data["user_agent_db_config"] = dict()
                 data[("user_agent_db_config")]["allowed_batch_size"] = 500
                 data["waf_config"] = dict()
