@@ -1484,7 +1484,7 @@ Parameters
                   - Special values are 0- blocks all requests.
                 </div>
                                 <div style="font-size: small">
-                  - Field introduced in 32.1.4.
+                  - Field introduced in 32.1.3, 32.2.1.
                 </div>
                                 <div style="font-size: small">
                   - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.

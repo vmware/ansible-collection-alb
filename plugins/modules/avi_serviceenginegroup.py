@@ -988,7 +988,7 @@ options:
             - Prevents streaming to stale ips when dns records change.
             - Only applies when the streaming endpoint is configured as an fqdn, not a literal ip.
             - Allowed values are 60-86400.
-            - Field introduced in 32.1.3.
+            - Field introduced in 31.2.3, 32.1.3.
             - Unit is sec.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as 900.
@@ -1000,7 +1000,7 @@ options:
             - before time.
             - Only applies when the streaming endpoint is configured as an fqdn, not a literal ip.
             - Allowed values are 100-100000.
-            - Field introduced in 32.1.3.
+            - Field introduced in 31.2.3, 32.1.3.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as 5000.
         type: int

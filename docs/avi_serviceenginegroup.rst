@@ -4791,7 +4791,7 @@ Parameters
                   - Allowed values are 60-86400.
                 </div>
                                 <div style="font-size: small">
-                  - Field introduced in 32.1.3.
+                  - Field introduced in 31.2.3, 32.1.3.
                 </div>
                                 <div style="font-size: small">
                   - Unit is sec.
@@ -4831,7 +4831,7 @@ Parameters
                   - Allowed values are 100-100000.
                 </div>
                                 <div style="font-size: small">
-                  - Field introduced in 32.1.3.
+                  - Field introduced in 31.2.3, 32.1.3.
                 </div>
                                 <div style="font-size: small">
                   - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
