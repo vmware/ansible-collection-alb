@@ -174,7 +174,7 @@ Parameters
                   - Application signature db sync interval in minutes.
                 </div>
                                 <div style="font-size: small">
-                  - Allowed values are 1440-10080.
+                  - Allowed values are 60-10080.
                 </div>
                                 <div style="font-size: small">
                   - Field introduced in 20.1.4.
@@ -186,7 +186,7 @@ Parameters
                   - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
                 </div>
                                 <div style="font-size: small">
-                  - Default value when not specified in API or module is interpreted by Avi Controller as 1440.
+                  - Default value when not specified in API or module is interpreted by Avi Controller as 60.
                 </div>
                                             </td>
     </tr>
