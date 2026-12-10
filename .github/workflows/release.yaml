@@ -27,16 +27,19 @@ jobs:
 
       - name: Get access token from sso.redhat.com
         id: get_token
+        env:
+          REDHAT_SSO_CLIENT_ID: ${{ secrets.REDHAT_SSO_CLIENT_ID }}
+          REDHAT_SSO_CLIENT_SECRET: ${{ secrets.REDHAT_SSO_CLIENT_SECRET }}
         run: |
           response=$(curl 'https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/token' \
           --data-urlencode 'grant_type=client_credentials' \
-          --data-urlencode 'client_id=88bb9cac-3213-4906-9b28-97f1c4970574' \
-          --data-urlencode 'client_secret=Gn64GXQq0e6jgjkSOy4K7TAEbkKAXV9y' \
+          --data-urlencode "client_id=${REDHAT_SSO_CLIENT_ID}" \
+          --data-urlencode "client_secret=${REDHAT_SSO_CLIENT_SECRET}" \
           --data-urlencode 'scope=openid api.iam.service_accounts')
 
           access_token=$(echo "$response" | jq -r '.access_token')
+          echo "::add-mask::$access_token"
           echo "access_token=$access_token" >> $GITHUB_OUTPUT
-      
 
       - name: Publish to Red Hat Automation Hub
         run: |
@@ -44,9 +47,5 @@ jobs:
           ansible-galaxy collection publish "$FILE" \
             --server https://console.redhat.com/api/automation-hub/ \
             --token "Bearer ${{ steps.get_token.outputs.access_token }}" -vvv
-
-
-
-
 
 
