@@ -988,7 +988,7 @@ options:
             - Prevents streaming to stale ips when dns records change.
             - Only applies when the streaming endpoint is configured as an fqdn, not a literal ip.
             - Allowed values are 60-86400.
-            - Field introduced in 32.1.3.
+            - Field introduced in 31.2.3, 32.1.3.
             - Unit is sec.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as 900.
@@ -1000,7 +1000,7 @@ options:
             - before time.
             - Only applies when the streaming endpoint is configured as an fqdn, not a literal ip.
             - Allowed values are 100-100000.
-            - Field introduced in 32.1.3.
+            - Field introduced in 31.2.3, 32.1.3.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as 5000.
         type: int
@@ -1153,6 +1153,8 @@ options:
     max_vs_per_se:
         description:
             - Maximum number of virtual services that can be placed on a single service engine.
+            - Sni / evh child and shared vip virtual services when placed on a service engine due to networking constraints might lead to this limit being
+            - exceeded.
             - Allowed values are 1-1000.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as 10.
@@ -2142,6 +2144,13 @@ options:
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as 4096.
         type: int
+    supervisor_group:
+        description:
+            - Indicates that this service engine group is reserved for exclusive use by the supervisor in vcf environment.
+            - This is a read-only field for external user.
+            - Field introduced in 32.1.6.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: bool
     tenant_ref:
         description:
             - It is a reference to an object of type tenant.
@@ -2815,6 +2824,7 @@ def main():
         significant_log_throttle=dict(type='int',),
         ssl_preprocess_sni_hostname=dict(type='bool',),
         ssl_sess_cache_per_vs=dict(type='int',),
+        supervisor_group=dict(type='bool',),
         tenant_ref=dict(type='str',),
         transient_shared_memory_max=dict(type='int',),
         udf_log_throttle=dict(type='int',),
