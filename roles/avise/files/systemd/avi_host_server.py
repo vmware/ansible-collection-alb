@@ -272,8 +272,8 @@ def create_uds_socket():
     try:
         sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         sock.bind(SERVER_ADDRESS)
-        # Listen for incoming connections
-        sock.listen(1)
+        # Allow concurrent connections during parallel NIC interface bringup.
+        sock.listen(20)
         logger.info("Listening on %s", SERVER_ADDRESS)
         return sock
     except Exception:
