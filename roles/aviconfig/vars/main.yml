@@ -77,7 +77,6 @@ avi_resource_types:
   - wafpolicypsmgroup
   - botmapping
   - apipath
-  - certificatemanagementprofile
   - clusterclouddetails
   - ipamdnsproviderprofile
   - microservicegroup
@@ -91,7 +90,6 @@ avi_resource_types:
   - apiratelimitprofile
   - fileobject
   - fileobject_upload
-  - sslkeyandcertificate
   - testsedatastorelevel1
   - pkiprofile
   - ipreputationdb
@@ -100,16 +98,19 @@ avi_resource_types:
   - apipolicy
   - gslbgeodbprofile
   - backupconfiguration
-  - cloud
-  - healthmonitor
-  - alertsyslogconfig
+  - certificatemanagementprofile
   - applicationprofile
-  - sessionkeyforwarder
-  - gslb
   - networksecuritypolicy
   - wafpolicy
   - botdetectionpolicy
   - scheduler
+  - sslkeyandcertificate
+  - backup
+  - healthmonitor
+  - cloud
+  - alertsyslogconfig
+  - sessionkeyforwarder
+  - gslb
   - vrfcontext
   - prioritylabels
   - vcenterserver
@@ -117,7 +118,6 @@ avi_resource_types:
   - akoamkocluster
   - nsxtsegmentruntime
   - actiongroupconfig
-  - backup
   - clfprofile
   - availabilityzone
   - alertconfig

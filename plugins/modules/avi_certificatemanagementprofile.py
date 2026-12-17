@@ -66,6 +66,14 @@ options:
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         required: true
         type: str
+    pki_profile_ref:
+        description:
+            - Reference to the pki profile containing ca certificates used by the certificate renewal control script.
+            - If no value is passed, the system trust store is passed to the script.
+            - It is a reference to an object of type pkiprofile.
+            - Field introduced in 32.1.6.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: str
     run_script_ref:
         description:
             - Alert script config object for certificate management profile.
@@ -150,6 +158,7 @@ def main():
         configpb_attributes=dict(type='dict',),
         markers=dict(type='list', elements='dict',),
         name=dict(type='str', required=True),
+        pki_profile_ref=dict(type='str',),
         run_script_ref=dict(type='str', required=True),
         script_params=dict(type='list', elements='dict',),
         tenant_ref=dict(type='str',),
