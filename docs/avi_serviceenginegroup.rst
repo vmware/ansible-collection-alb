@@ -1090,7 +1090,7 @@ Parameters
                                                             </td>
             <td>
                                                 <div style="font-size: small">
-                  - Set cpu shares for service engine virtual machines to high.
+                  - Reserve cpu for service engine virtual machines.
                 </div>
                                 <div style="font-size: small">
                   - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.

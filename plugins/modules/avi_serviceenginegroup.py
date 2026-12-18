@@ -303,7 +303,7 @@ options:
         type: bool
     cpu_reserve:
         description:
-            - Set cpu shares for service engine virtual machines to high.
+            - Reserve cpu for service engine virtual machines.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as False.
         type: bool
