@@ -2374,6 +2374,40 @@ Parameters
         
                                                 <td colspan="7">
                 <div class="ansibleOptionAnchor" id="parameter-"></div>
+                <b>reuse_existing_key</b>
+                <a class="ansibleOptionLink" href="#parameter-" title="Permalink to this option"></a>
+                <div style="font-size: small">
+                                                                        <span style="color: purple">bool</span>
+                                                            </div>
+            </td>
+            <td>
+                                                            </td>
+            <td>
+                                                <div style="font-size: small">
+                  - Controls private key handling when the certificate is renewed through its certificate management profile.
+                </div>
+                                <div style="font-size: small">
+                  - If true, the existing private key is reused.
+                </div>
+                                <div style="font-size: small">
+                  - If false, a new key is generated on every renewal.
+                </div>
+                                <div style="font-size: small">
+                  - For a certificate bound to a hardware security module group, the new key is created in the hsm under a new label, and the previous keys of the
+                </div>
+                                <div style="font-size: small">
+                  - certificate are deleted from the hsm after the renewal succeeds.
+                </div>
+                                <div style="font-size: small">
+                  - Field introduced in 32.1.6.
+                </div>
+                                <div style="font-size: small">
+                  - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+                </div>
+                                            </td>
+    </tr>
+                                            <td colspan="7">
+                <div class="ansibleOptionAnchor" id="parameter-"></div>
                 <b>skip_auto_chain</b>
                 <a class="ansibleOptionLink" href="#parameter-" title="Permalink to this option"></a>
                 <div style="font-size: small">
