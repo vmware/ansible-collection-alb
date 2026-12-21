@@ -9000,6 +9000,12 @@ Parameters
                   - Ip address of the sideband server.
                 </div>
                                 <div style="font-size: small">
+                  - A maximum of 4 sideband servers is supported.
+                </div>
+                                <div style="font-size: small">
+                  - Maximum of 4 items allowed.
+                </div>
+                                <div style="font-size: small">
                   - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
                 </div>
                                             </td>
