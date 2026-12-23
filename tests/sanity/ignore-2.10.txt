@@ -56,6 +56,7 @@ plugins/modules/avi_applicationpersistenceprofile.py validate-modules:missing-gp
 plugins/modules/avi_alertemailconfig.py validate-modules:missing-gplv3-license
 plugins/modules/avi_snmptrapprofile.py validate-modules:missing-gplv3-license
 plugins/modules/avi_autoscalelaunchconfig.py validate-modules:missing-gplv3-license
+plugins/modules/avi_poolgroupdeploymentpolicy.py validate-modules:missing-gplv3-license
 plugins/modules/avi_tenantsystemconfiguration.py validate-modules:missing-gplv3-license
 plugins/modules/avi_networkprofile.py validate-modules:missing-gplv3-license
 plugins/modules/avi_securitypolicy.py validate-modules:missing-gplv3-license
@@ -83,7 +84,6 @@ plugins/modules/avi_gslbhsmruntime.py validate-modules:missing-gplv3-license
 plugins/modules/avi_gslbsmruntime.py validate-modules:missing-gplv3-license
 plugins/modules/avi_localworkerfdsversion.py validate-modules:missing-gplv3-license
 plugins/modules/avi_serviceauthprofile.py validate-modules:missing-gplv3-license
-plugins/modules/avi_poolgroupdeploymentpolicy.py validate-modules:missing-gplv3-license
 plugins/modules/avi_vsgs.py validate-modules:missing-gplv3-license
 plugins/modules/avi_dynamicdnsrecord.py validate-modules:missing-gplv3-license
 plugins/modules/avi_siteversion.py validate-modules:missing-gplv3-license

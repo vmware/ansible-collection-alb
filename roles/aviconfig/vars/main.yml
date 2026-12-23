@@ -28,6 +28,7 @@ avi_resource_types:
   - alertemailconfig
   - snmptrapprofile
   - autoscalelaunchconfig
+  - poolgroupdeploymentpolicy
   - tenantsystemconfiguration
   - networkprofile
   - securitypolicy
@@ -55,7 +56,6 @@ avi_resource_types:
   - gslbsmruntime
   - localworkerfdsversion
   - serviceauthprofile
-  - poolgroupdeploymentpolicy
   - vsgs
   - dynamicdnsrecord
   - siteversion
