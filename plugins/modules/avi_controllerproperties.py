@@ -614,6 +614,15 @@ options:
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as 20.
         type: int
+    oidc_controller_client_secret_job_period:
+        description:
+            - Period in hours of the job that checks oidc client secret expiry and rotates secrets with secret_rotation.
+            - Allowed values are 1-24.
+            - Field introduced in 32.1.6.
+            - Unit is hours.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+            - Default value when not specified in API or module is interpreted by Avi Controller as 24.
+        type: int
     permission_scoped_shared_admin_networks:
         description:
             - Network and vrfcontext objects from the admin tenant will not be shared to non-admin tenants unless admin permissions are granted.
@@ -1143,6 +1152,7 @@ def main():
         max_seq_attach_ip_failures=dict(type='int',),
         max_seq_vnic_failures=dict(type='int',),
         max_threads_cc_vip_bg_worker=dict(type='int',),
+        oidc_controller_client_secret_job_period=dict(type='int',),
         permission_scoped_shared_admin_networks=dict(type='bool',),
         persistence_key_rotate_period=dict(type='int',),
         portal_request_burst_limit=dict(type='int',),
@@ -1208,7 +1218,7 @@ def main():
             'Python requests package is not installed. '
             'For installation instructions, visit https://pypi.org/project/requests.'))
     return avi_ansible_api(module, 'controllerproperties',
-                           {'cc_user_password_expiry_days', 'ai_assistant_project_key', 'portal_token'})
+                           {'ai_assistant_project_key', 'portal_token', 'cc_user_password_expiry_days'})
 
 
 if __name__ == '__main__':

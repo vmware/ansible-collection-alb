@@ -111,6 +111,7 @@ avi_resource_types:
   - alertsyslogconfig
   - sessionkeyforwarder
   - gslb
+  - oauth2clientcredentials
   - vrfcontext
   - prioritylabels
   - vcenterserver

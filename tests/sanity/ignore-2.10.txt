@@ -138,6 +138,7 @@ plugins/modules/avi_cloud.py validate-modules:missing-gplv3-license
 plugins/modules/avi_alertsyslogconfig.py validate-modules:missing-gplv3-license
 plugins/modules/avi_sessionkeyforwarder.py validate-modules:missing-gplv3-license
 plugins/modules/avi_gslb.py validate-modules:missing-gplv3-license
+plugins/modules/avi_oauth2clientcredentials.py validate-modules:missing-gplv3-license
 plugins/modules/avi_vrfcontext.py validate-modules:missing-gplv3-license
 plugins/modules/avi_prioritylabels.py validate-modules:missing-gplv3-license
 plugins/modules/avi_vcenterserver.py validate-modules:missing-gplv3-license
