@@ -815,7 +815,7 @@ options:
             - Skip api performance collection for requests going through the apiserver.
             - Field introduced in 31.1.1.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
-            - Default value when not specified in API or module is interpreted by Avi Controller as False.
+            - Default value when not specified in API or module is interpreted by Avi Controller as True.
         type: bool
     soft_min_mem_per_se_limit:
         description:
@@ -1218,7 +1218,7 @@ def main():
             'Python requests package is not installed. '
             'For installation instructions, visit https://pypi.org/project/requests.'))
     return avi_ansible_api(module, 'controllerproperties',
-                           {'ai_assistant_project_key', 'portal_token', 'cc_user_password_expiry_days'})
+                           {'ai_assistant_project_key', 'cc_user_password_expiry_days', 'portal_token'})
 
 
 if __name__ == '__main__':

@@ -1095,6 +1095,12 @@ Parameters
                   - Subjectaltname that provides additional subject identities.
                 </div>
                                 <div style="font-size: small">
+                  - A value without a prefix is a dns name (wildcards allowed) or an ip address.
+                </div>
+                                <div style="font-size: small">
+                  - Use the prefixes email , uri  and upn  for an email address, a uri (with scheme) and a user principal name respectively.
+                </div>
+                                <div style="font-size: small">
                   - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
                 </div>
                                             </td>
