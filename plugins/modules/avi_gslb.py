@@ -202,7 +202,16 @@ options:
             - Field introduced in 31.1.1.
             - Unit is sec.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
-            - Default value when not specified in API or module is interpreted by Avi Controller as 30.
+            - Default value when not specified in API or module is interpreted by Avi Controller as 15.
+        type: int
+    short_probe_interval_prior_to_maintenance_mode:
+        description:
+            - While maintenance mode is enabled, short_probe_interval is set to the maintenance send-interval so that sites being upgraded are not marked down
+            - by frequent short probe failures.
+            - This internal variable stores the original short_probe_interval, which is reinstated when the user leaves maintenance mode.
+            - Field introduced in 32.1.6.
+            - Unit is sec.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         type: int
     sites:
         description:
@@ -500,6 +509,7 @@ def main():
         send_interval=dict(type='int',),
         send_interval_prior_to_maintenance_mode=dict(type='int',),
         short_probe_interval=dict(type='int',),
+        short_probe_interval_prior_to_maintenance_mode=dict(type='int',),
         sites=dict(type='list', elements='dict', required=True),
         tenant_ref=dict(type='str',),
         tenant_scoped=dict(type='bool',),

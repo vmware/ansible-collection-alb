@@ -194,6 +194,16 @@ options:
             - Field introduced in 20.1.1.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         type: dict
+    reuse_existing_key:
+        description:
+            - Controls private key handling when the certificate is renewed through its certificate management profile.
+            - If true, the existing private key is reused.
+            - If false, a new key is generated on every renewal.
+            - For a certificate bound to a hardware security module group, the new key is created in the hsm under a new label, and the previous keys of the
+            - certificate are deleted from the hsm after the renewal succeeds.
+            - Field introduced in 32.1.6.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: bool
     skip_auto_chain:
         description:
             - When set to true, disables automatic ca certificate chain discovery based on issuer common name (cn).
@@ -317,6 +327,7 @@ def main():
         ocsp_error_status=dict(type='str',),
         ocsp_responder_url_list_from_certs=dict(type='list', elements='str',),
         ocsp_response_info=dict(type='dict',),
+        reuse_existing_key=dict(type='bool',),
         skip_auto_chain=dict(type='bool',),
         status=dict(type='str',),
         tenant_ref=dict(type='str',),
@@ -333,7 +344,7 @@ def main():
             'Python requests package is not installed. '
             'For installation instructions, visit https://pypi.org/project/requests.'))
     return avi_ansible_api(module, 'sslkeyandcertificate',
-                           {'key_passphrase', 'key', 'enckey_base64', 'key_params'})
+                           {'key_passphrase', 'key_params', 'enckey_base64', 'key'})
 
 
 if __name__ == '__main__':

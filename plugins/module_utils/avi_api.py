@@ -526,7 +526,10 @@ class ApiSession(Session):
         """
         sessionDict[self.key]['connected'] = False
         logger.info('resetting session for %s', self.key)
-        self.user_hdrs = {}
+        # Drop only session-scoped headers (re-established on re-auth below);
+        # keep other custom user_hdrs (e.g. X-Avi-Version).
+        for k in self.SHARED_USER_HDRS:
+            self.user_hdrs.pop(k, None)
         for k, v in self.headers.items():
             if k not in self.SHARED_USER_HDRS:
                 self.user_hdrs[k] = v
@@ -722,10 +725,10 @@ class ApiSession(Session):
             for k in EXCLUDED_PRINT_FIELDS:
                 if k in log_hdrs:
                     log_hdrs[k] = '***REDACTED***'
-            logger.debug('path: %s http_method: %s hdrs: %s params: '
-                         '%s data: %s rsp: %s', fullpath, api_name.upper(),
-                         log_hdrs, kwargs, data,
-                         (resp.text if self.data_log else 'None'))
+            # The request path, params and body and the response body are
+            # not logged: they can contain passwords, tokens and keys.
+            logger.debug('http_method: %s hdrs: %s status: %s',
+                         api_name.upper(), log_hdrs, resp.status_code)
         if connection_error or resp.status_code in (401, 419):
             if 'multipart/form-data' in api_hdrs['Content-Type']:
                 if connection_error:
@@ -840,8 +843,8 @@ class ApiSession(Session):
                 path, name, tenant, tenant_uuid, timeout=timeout,
                 params=params, **kwargs)
         if resp.status_code > 499 or 'Invalid version' in resp.text:
-            logger.error('Error in get object by name for %s named %s. '
-                         'Error: %s', path, name, resp.text)
+            logger.error('Error in get object by name %s. Status: %s',
+                         name, resp.status_code)
             raise AviServerError(resp.text, rsp=resp)
         elif resp.status_code > 299:
             return obj
@@ -852,8 +855,7 @@ class ApiSession(Session):
                 # For apis returning single object eg. api/cluster
                 obj = resp.json()
         except IndexError:
-            logger.warning(
-                'Warning: Object Not found for %s named %s', path, name)
+            logger.warning('Warning: Object Not found named %s', name)
             obj = None
         self._update_session_last_used()
         return obj
