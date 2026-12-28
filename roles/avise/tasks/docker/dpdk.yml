@@ -84,7 +84,7 @@
 - name: Configure DPDK Pre Parameters
   ansible.builtin.set_fact:
     se_dpdk_pre: >
-      mkdir -p /mnt/huge; umount /mnt/huge; rm /mnt/huge/*; mount -t hugetlbfs nodev /mnt/huge
+      mkdir -p /mnt/huge; umount /mnt/huge; rm /mnt/huge/*; echo 0 > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages || true; mount -t hugetlbfs nodev /mnt/huge
 
 - name: Configure DPDK Post Parameters
   ansible.builtin.set_fact:
