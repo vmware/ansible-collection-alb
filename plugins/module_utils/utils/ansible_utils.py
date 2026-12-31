@@ -284,7 +284,9 @@ def avi_obj_cmp(x, y, sensitive_fields=None):
         x.pop('api_version', None)
         y.pop('api_verison', None)
         x.pop('verify', None)
-        d_xks = [k for k in x.keys() if k in sensitive_fields]
+        # A reference is not a secret, even if its name contains "key" (for example
+        # ssl_key_and_certificate_refs). The controller returns it, so it can be compared.
+        d_xks = [k for k in x.keys() if k in sensitive_fields and not k.endswith(('_ref', '_refs'))]
 
         if d_xks:
             # if there is sensitive field then always return changed
