@@ -60,12 +60,25 @@ options:
             - Field introduced in 32.1.6.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         type: str
+    auth_server_layer:
+        description:
+            - Layer of the authorization server, as returned at registration.
+            - Set only for vcf registered clients.
+            - Field introduced in 32.1.6.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: str
     client_id:
         description:
             - Client id at the authorization server.
             - Field introduced in 32.1.6.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         required: true
+        type: str
+    client_name:
+        description:
+            - Client name in the registration token of a registered client.
+            - Field introduced in 32.1.6.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         type: str
     client_secret:
         description:
@@ -86,6 +99,26 @@ options:
             - Field introduced in 32.1.6.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         type: str
+    enable_secret_rotation:
+        description:
+            - Rotate client secret per the rotation policy.
+            - Field introduced in 32.2.1.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: bool
+    enabled_components:
+        description:
+            - Components enabled for oauth 2.0 access with this client.
+            - Field introduced in 32.1.6.
+            - Maximum of 64 items allowed.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: list
+        elements: dict
+    issuer_url:
+        description:
+            - Issuer url of the authorization server of a registered client.
+            - Field introduced in 32.1.6.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: str
     name:
         description:
             - Name of the oauth2clientcredentials.
@@ -93,6 +126,13 @@ options:
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         required: true
         type: str
+    registered_at:
+        description:
+            - Time a registered client was registered, in seconds since epoch.
+            - Field introduced in 32.1.6.
+            - Unit is sec.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: int
     scopes:
         description:
             - Scopes requested for the access token.
@@ -101,6 +141,13 @@ options:
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         type: list
         elements: str
+    secret_rotated_at:
+        description:
+            - Time the secret of a registered client was last set, rotated or reset, in seconds since epoch.
+            - Field introduced in 32.1.6.
+            - Unit is sec.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: int
     tenant_ref:
         description:
             - Tenant of the oauth2clientcredentials.
@@ -125,7 +172,7 @@ options:
         description:
             - Type of the client.
             - Cannot be changed.
-            - Enum options - OAUTH2_CLIENT_CREDENTIALS_TYPE_EAAS.
+            - Enum options - OAUTH2_CLIENT_CREDENTIALS_TYPE_EAAS, OAUTH2_CLIENT_CREDENTIALS_TYPE_VCF_REGISTERED.
             - Field introduced in 32.1.6.
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
         required: true
@@ -197,12 +244,19 @@ def main():
         avi_deactivate_session_cache_as_fact=dict(type='bool', default=False),
         audience=dict(type='str',),
         auth_method=dict(type='str',),
+        auth_server_layer=dict(type='str',),
         client_id=dict(type='str', required=True),
+        client_name=dict(type='str',),
         client_secret=dict(type='str', no_log=True,),
         configpb_attributes=dict(type='dict',),
         description=dict(type='str',),
+        enable_secret_rotation=dict(type='bool',),
+        enabled_components=dict(type='list', elements='dict',),
+        issuer_url=dict(type='str',),
         name=dict(type='str', required=True),
+        registered_at=dict(type='int',),
         scopes=dict(type='list', elements='str',),
+        secret_rotated_at=dict(type='int',),
         tenant_ref=dict(type='str',),
         tls_config=dict(type='dict',),
         token_endpoint=dict(type='str', required=True),

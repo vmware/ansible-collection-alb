@@ -965,7 +965,10 @@ Parameters
                   - NTP_WEAK_AUTH_ALGORITHM_CONFIGURED, OPEN_API_SPEC_DELETE_CLEANUP_STARTED, OPEN_API_SPEC_DELETE_CLEANUP_COMPLETED, PASSWORD_ROTATION_AUTH_FAILED,
                 </div>
                                 <div style="font-size: small">
-                  - OIDC_IDP_UNREACHABLE, OIDC_CLIENT_AUTH_REJECTED, OIDC_CLIENT_SECRET_ROTATED, OIDC_CLIENT_SECRET_ROTATION_FAILED, OIDC_CLIENT_SECRET_EXPIRING.
+                  - OIDC_IDP_UNREACHABLE, OIDC_CLIENT_AUTH_REJECTED, OIDC_CLIENT_SECRET_ROTATED, OIDC_CLIENT_SECRET_ROTATION_FAILED, OIDC_CLIENT_SECRET_EXPIRING,
+                </div>
+                                <div style="font-size: small">
+                  - OAUTH2_CLIENT_SECRET_ROTATION_FAILED, OAUTH2_CLIENT_SECRET_ROTATED.
                 </div>
                                 <div style="font-size: small">
                   - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.

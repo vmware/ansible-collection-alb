@@ -614,6 +614,12 @@ options:
             - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
             - Default value when not specified in API or module is interpreted by Avi Controller as 20.
         type: int
+    oauth2_client_secret_rotation_policy:
+        description:
+            - Rotation policy of the registered client secrets.
+            - Field introduced in 32.2.1.
+            - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.
+        type: dict
     oidc_controller_client_secret_job_period:
         description:
             - Period in hours of the job that checks oidc client secret expiry and rotates secrets with secret_rotation.
@@ -1152,6 +1158,7 @@ def main():
         max_seq_attach_ip_failures=dict(type='int',),
         max_seq_vnic_failures=dict(type='int',),
         max_threads_cc_vip_bg_worker=dict(type='int',),
+        oauth2_client_secret_rotation_policy=dict(type='dict',),
         oidc_controller_client_secret_job_period=dict(type='int',),
         permission_scoped_shared_admin_networks=dict(type='bool',),
         persistence_key_rotate_period=dict(type='int',),

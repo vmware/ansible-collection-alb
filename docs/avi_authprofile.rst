@@ -2068,7 +2068,7 @@ Parameters
                   - Type of oauth provider when using controller oauth as oauth profile type.
                 </div>
                                 <div style="font-size: small">
-                  - Enum options - OAUTH_CSP, OAUTH_VCF, OAUTH_OIDC.
+                  - Enum options - OAUTH_CSP, OAUTH_VCF, OAUTH_OIDC, OAUTH_VCF_IAM, OAUTH_SERVICE.
                 </div>
                                 <div style="font-size: small">
                   - Field introduced in 30.1.1.
