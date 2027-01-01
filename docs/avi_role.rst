@@ -547,7 +547,10 @@ Parameters
                   - PERMISSION_POSITIVESECURITYPOLICY, PERMISSION_TENANTBINDING, PERMISSION_AI_ASSISTANT, PERMISSION_AKOAMKOCLUSTER, PERMISSION_SESSIONKEYFORWARDER,
                 </div>
                                 <div style="font-size: small">
-                  - PERMISSION_LABELPROFILE, PERMISSION_APIPATH, PERMISSION_APISCHEMA, PERMISSION_APIPOLICY, PERMISSION_APISPECGENERATE.
+                  - PERMISSION_LABELPROFILE, PERMISSION_APIPATH, PERMISSION_APISCHEMA, PERMISSION_APIPOLICY, PERMISSION_APISPECGENERATE,
+                </div>
+                                <div style="font-size: small">
+                  - PERMISSION_OAUTH2CLIENTCREDENTIALS.
                 </div>
                                 <div style="font-size: small">
                   - Allowed with any value in enterprise, essentials, basic, enterprise with cloud services edition.

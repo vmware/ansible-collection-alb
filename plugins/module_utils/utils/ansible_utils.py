@@ -16,16 +16,16 @@ import yaml
 import time
 import logging
 from copy import deepcopy
-from ansible_collections.vmware.alb.plugins.module_utils.avi_api import ApiSession, ObjectNotFound, avi_sdk_syslog_logger, \
-    AviCredentials
+from ansible_collections.vmware.alb.plugins.module_utils.avi_api import ApiSession, ObjectNotFound, APIError, \
+    avi_sdk_syslog_logger, AviCredentials
 from ansible_collections.vmware.alb.plugins.module_utils.csp_avi_api import CSPApiSession
 from ansible_collections.vmware.alb.plugins.module_utils.saml_avi_api import OneloginSAMLApiSession, OktaSAMLApiSession
 
 try:
-    from requests_toolbelt import MultipartEncoder
-    HAS_TOOLBELT = True
+    from ansible_collections.vmware.alb.plugins.module_utils.utils.multipart_encoder import MultipartEncoder
+    HAS_MULTIPART_ENCODER = True
 except ImportError:
-    HAS_TOOLBELT = False
+    HAS_MULTIPART_ENCODER = False
 
 if os.environ.get('AVI_LOG_HANDLER', '') != 'syslog':
     log = logging.getLogger(__name__)
@@ -36,6 +36,25 @@ else:
 
 class InvalidRefFormat(Exception):
     pass
+
+
+def handle_preflight_get_error(module, path, exc):
+    """
+    :param module: AnsibleModule, used to surface the warning
+    :param path: path that was queried, for the warning message
+    :param exc: the ObjectNotFound or APIError raised by rsp.json()
+    """
+    if isinstance(exc, ObjectNotFound):
+        return
+    rsp = exc.args[1] if len(exc.args) > 1 else None
+    if getattr(rsp, 'status_code', None) == 405:
+        module.warn(
+            "Pre-flight GET on path '%s' returned HTTP 405 (Method Not "
+            "Allowed); treating it as an action endpoint without GET "
+            "support and skipping the pre-flight existence check. Set "
+            "preflight_check: false to suppress this warning." % path)
+        return
+    raise exc
 
 
 class AviCheckModeResponse(object):
@@ -112,6 +131,31 @@ def purge_optional_fields(obj, module):
     return obj
 
 
+def merge_with_existing(new_obj, existing_obj):
+    """
+    For a PUT: returns the object to send. It starts from the controller's
+    object and puts the playbook's values on top, at every level of nested
+    dicts, so everything the playbook leaves out keeps the controller's value.
+    - dict in the playbook and on the controller: merged key by key, the same way
+    - None in the playbook: the controller's value is kept
+    - anything else (string, number, bool, list): the playbook's value replaces
+      the controller's value. Lists are replaced as a whole, not item by item.
+    Neither argument is changed.
+    :param new_obj: object from the playbook
+    :param existing_obj: object from the controller
+    :return: merged object
+    """
+    merged = deepcopy(existing_obj)
+    for key, value in new_obj.items():
+        if value is None:
+            continue
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+            merged[key] = merge_with_existing(value, merged[key])
+        else:
+            merged[key] = deepcopy(value)
+    return merged
+
+
 def cleanup_absent_fields(obj):
     """
     cleans up any field that is marked as state: absent. It needs to be removed
@@ -159,10 +203,10 @@ RE_REF_MATCH = re.compile(r'^/api/[\w/]+\?name\=[\w*]+[^#<>]*$')
 
 # if HTTP ref match then strip out the #name
 # HTTP_REF_MATCH = re.compile('https://[\w.0-9:-]+/api/[\w/\?.#&-]*$')
-HTTP_REF_MATCH = re.compile(r'https://[\w.0-9:-]+/api/.+')
-HTTP_REF_MATCH_IPV6 = re.compile(r'https://[[\w.0-9:-]+]/api/.+')
-HTTP_REF_W_NAME_MATCH = re.compile(r'https://[\w.0-9:-]+/api/.*#.+')
-HTTP_REF_W_NAME_MATCH_IPV6 = re.compile(r'https://[[\w.0-9:-]+]/api/.*#.+')
+HTTP_REF_MATCH = re.compile(r'https://[\w.:-]+/api/.+')
+HTTP_REF_MATCH_IPV6 = re.compile(r'https://\[[\w.:-]+\]/api/.+')
+HTTP_REF_W_NAME_MATCH = re.compile(r'https://[\w.:-]+/api/.*#.+')
+HTTP_REF_W_NAME_MATCH_IPV6 = re.compile(r'https://\[[\w.:-]+\]/api/.*#.+')
 
 
 def ref_n_str_cmp(x, y):
@@ -215,11 +259,8 @@ def ref_n_str_cmp(x, y):
         y_uuid = parts[0]
         y_name = parts[1] if len(parts) > 1 else ''
         # is just string but y is a url so match either uuid or name
-    result = (x in (y, y_name, y_uuid))
-    if not result:
-        log.debug('x: %s y: %s y_name %s y_uuid %s',
-                  x, y, y_name, y_uuid)
-    return result
+    # The values being compared are not logged: they can be sensitive.
+    return x in (y, y_name, y_uuid)
 
 
 def avi_obj_cmp(x, y, sensitive_fields=None):
@@ -465,17 +506,18 @@ def avi_ansible_api(module, obj_type, sensitive_fields):
         # As per API response, name is always same as username regardless of full_name
         obj['name'] = obj['username']
 
-    log.info('passed object %s ', {**obj, 'password': None})
+    redact_keys = set(sensitive_fields or ()) | {'password'}
+    log.info('passed object %s ', { k: (None if k in redact_keys else v) for k, v in obj.items() })
 
     file_path = obj.pop('file_path', None)
     is_fileObject_endpoint = obj_type == "fileobject/upload"
     upload_timeout = obj.pop('timeout', None) if is_fileObject_endpoint else None
 
     if is_fileObject_endpoint and state != 'absent':
-        if not HAS_TOOLBELT:
+        if not HAS_MULTIPART_ENCODER:
             return module.fail_json(
-                msg='requests_toolbelt is required for file uploads. '
-                    'Install it with: pip install requests_toolbelt')
+                msg='httpx2 is required for file uploads. '
+                    'Install it with: pip install httpx2')
         if file_path and not os.path.exists(file_path):
             return module.fail_json(msg='File not found: %s' % file_path)
 
@@ -500,11 +542,9 @@ def avi_ansible_api(module, obj_type, sensitive_fields):
                                       existing_obj=existing_obj,
                                       api_context=api.get_context())
 
-        # Build multipart form fields.  The module exposes 'url' for the CRL
-        # server address, but the fileobject/upload form schema uses 'server_url'.
         fields = {}
         for k, v in obj.items():
-            fields['server_url' if k == 'url' else k] = str(v)
+            fields[k] = str(v)
 
         rsp = None
         if file_path:
@@ -641,11 +681,9 @@ def avi_ansible_api(module, obj_type, sensitive_fields):
             obj_uuid = existing_obj['uuid']
             obj_path = '%s/%s' % (obj_type, obj_uuid)
         if avi_update_method == 'put':
-            # Merge with existing object to preserve unspecified fields
-            merged_obj = deepcopy(existing_obj)
-            for key, value in obj.items():
-                if value is not None:
-                    merged_obj[key] = value
+            # Merge with existing object to preserve unspecified fields,
+            # also inside sub-objects
+            merged_obj = merge_with_existing(obj, existing_obj)
 
             changed = not avi_obj_cmp(merged_obj, existing_obj, sensitive_fields)
             obj = cleanup_absent_fields(merged_obj)

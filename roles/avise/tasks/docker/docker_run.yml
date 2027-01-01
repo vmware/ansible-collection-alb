@@ -23,6 +23,7 @@
         cat {{ service_file }} | sed -n -e 's/^.*docker run //p'
       args:
         executable: /bin/bash
+      become: true
       changed_when: false
       register: out
       when: se_deploy_type == "docker"
@@ -32,6 +33,7 @@
         cat {{ service_file }} | sed -n -e 's/^.*podman run //p'
       args:
         executable: /bin/bash
+      become: true
       changed_when: false
       register: out
       when: se_deploy_type == "podman"
@@ -62,6 +64,7 @@
           sed -n 's/^\s*se_docker_run_params=//p' /usr/sbin/avise | tr -d '"'
       args:
         executable: /bin/bash
+      become: true
       changed_when: false
       register: out
       when: param_file.stat.exists

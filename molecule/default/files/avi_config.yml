@@ -713,7 +713,7 @@ avi_config:
         disable_remote_cli_shell: false
         enable_clickjacking_protection: true
         sslkeyandcertificate_refs:
-          - /api/sslkeyandcertificate/?name=System-Default-Portal-Cert-EC256
+          - /api/sslkeyandcertificate/?name=System-Default-Portal-Cert-EC384
         sslprofile_ref: /api/sslprofile/?name=System-Standard-Portal
         use_uuid_from_input: false
   tenant:

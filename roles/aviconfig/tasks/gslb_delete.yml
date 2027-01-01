@@ -33,6 +33,7 @@
     send_interval: "{{ item.send_interval | default(omit) }}"
     send_interval_prior_to_maintenance_mode: "{{ item.send_interval_prior_to_maintenance_mode | default(omit) }}"
     short_probe_interval: "{{ item.short_probe_interval | default(omit) }}"
+    short_probe_interval_prior_to_maintenance_mode: "{{ item.short_probe_interval_prior_to_maintenance_mode | default(omit) }}"
     sites: "{{ item.sites | default(omit) }}"
     tenant_ref: "{{ item.tenant_ref | default(omit) }}"
     tenant_scoped: "{{ item.tenant_scoped | default(omit) }}"
